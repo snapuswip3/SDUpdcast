@@ -15,7 +15,9 @@
 #include <cstdlib>
 #include <cstring>
 
-extern "C" uint32 _fs_dclsocket_get_ip(void);
+// From <dc/dcload.h>, which C++ cannot include (it uses C's restrict)
+extern "C" uint32_t dcload_gethostinfo(uint32_t *ip, uint32_t *port);
+extern "C" int dcload_syscall_net_init(void);
 
 bool Network::s_ethernetConnected = false;
 
@@ -26,13 +28,15 @@ bool Network::Init()
 
     Logger::LogInfo("Initializing network...");
 
-    uint32 ip = 0;
+    uint32_t ip = 0;
 
     if (dcload_type == DCLOAD_TYPE_IP)
     {
+        uint32_t tool_ip, tool_port;
+
         Logger::LogInfo("Detected dcload-ip");
 
-        ip = _fs_dclsocket_get_ip();
+        ip = dcload_gethostinfo(&tool_ip, &tool_port);
 
         Logger::LogInfo("dcload IP: %d.%d.%d.%d",
             (ip >> 24) & 0xFF,
@@ -40,7 +44,7 @@ bool Network::Init()
             (ip >> 8) & 0xFF,
             ip & 0xFF);
 
-        dbgio_dev_select("scif");
+        dbgio_disable();
     }
 
     if (la_init() < 0 && bba_init() < 0)
@@ -57,12 +61,11 @@ bool Network::Init()
 
     if (dcload_type == DCLOAD_TYPE_IP)
     {
-        if (!fs_dclsocket_init())
+        if (!dcload_syscall_net_init())
         {
             Logger::LogInfo("Re-enabling dcload console");
 
-            fs_dclsocket_init_console();
-            dbgio_dev_select("fs_dclsocket");
+            dbgio_enable();
         }
     }
 

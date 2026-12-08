@@ -1,0 +1,53 @@
+{
+    "configurations": [
+        {
+            "name": "DreamSDK (Debug)",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos\\include",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos\\kernel\\arch\\dreamcast\\include",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos\\addons\\include",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos-ports\\include"
+            ],
+            "defines": [
+                "_arch_dreamcast",
+                "_arch_sub_pristine",
+                "__DREAMCAST__",
+                "DEBUG"
+            ],
+            "compilerPath": "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\sh-elf\\bin\\sh-elf-gcc.exe",
+            "compilerArgs": [
+                "-ml"
+            ],
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "gcc-x86"
+        },
+        {
+            "name": "DreamSDK (Release)",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos\\include",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos\\kernel\\arch\\dreamcast\\include",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos\\addons\\include",
+                "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\kos-ports\\include"
+            ],
+            "defines": [
+                "_arch_dreamcast",
+                "_arch_sub_pristine",
+                "__DREAMCAST__",
+                "RELEASE",
+                "NDEBUG",
+                "DBGLOG_DISABLED"
+            ],
+            "compilerPath": "${env:DREAMSDK_HOME}\\opt\\toolchains\\dc\\sh-elf\\bin\\sh-elf-gcc.exe",
+            "compilerArgs": [
+                "-ml"
+            ],
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "gcc-x86"
+        }
+    ],
+    "version": 4
+}

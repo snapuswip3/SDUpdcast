@@ -2,7 +2,7 @@ I'm not big on documentation!
 
 SDUpdcast is a binary / drop in C header for your Dreamcast game / application.
 It provides a way for your app to check online and download an update (even as a bsdiff / bspatch if you like to keep it fast on dialup).
-It's been built and tested using DreamSDK by SiZiOUS, but should be easy to add a makefile if that's more your thing.
+It's been built and tested using DreamSDK by SiZiOUS, and has a plain KallistiOS Makefile now (`make`, or `make CONFIG=Release`), with Visual Studio Code tasks that run it through DreamSDK.
 I have used FatFS by DC-SWAT to mount my SD, it might work with other options but untested.
 It will only run if there is an SD mounted.
 It has some weird interactions with dcload-ip (at least on my setup) but seems fine in real usage.
